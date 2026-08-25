@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#b8e6d0">
+<title>Monika Companion</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(#fff7fb, #eaf8f1);
+  color: #4a3b42;
+}
+
+.app {
+  max-width: 700px;
+  margin: auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  padding: 18px;
+  text-align: center;
+  background: #d9f2e5;
+  border-bottom: 3px solid #f4b6d2;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 25px;
+  color: #557b69;
+}
+
+.header p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  opacity: .75;
+}
+
+.character {
+  text-align: center;
+  padding: 25px 15px 10px;
+}
+
+.character-face {
+  width: 145px;
+  height: 145px;
+  margin: auto;
+  border-radius: 50%;
+  background: #f5c8d8;
+  border: 5px solid white;
+  box-shadow: 0 5px 18px rgba(0,0,0,.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 70px;
+}
+
+.greeting {
+  margin-top: 12px;
+  font-size: 16px;
+}
+
+.chat {
+  flex: 1;
+  padding: 15px;
+}
+
+.message {
+  max-width: 82%;
+  padding: 12px 15px;
+  margin: 9px 0;
+  border-radius: 18px;
+  line-height: 1.4;
+}
+
+.her-message {
+  background: white;
+  border: 1px solid #f0c4d6;
+  border-bottom-left-radius: 5px;
+}
+
+.my-message {
+  background: #d8f1e3;
+  margin-left: auto;
+  border-bottom-right-radius: 5px;
+}
+
+.controls {
+  padding: 12px;
+  background: rgba(255,255,255,.85);
+  border-top: 1px solid #ead5df;
+  position: sticky;
+  bottom: 0;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+input {
+  flex: 1;
+  border: 1px solid #d9b8c7;
+  border-radius: 20px;
+  padding: 12px 15px;
+  font-size: 16px;
+  outline: none;
+}
+
+button {
+  border: none;
+  border-radius: 20px;
+  padding: 10px 15px;
+  background: #a8d9c0;
+  color: #355545;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.buttons button {
+  flex: 1;
+  background: #f4d0df;
+}
+
+.emoji {
+  font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <div class="header">
+    <h1>🌸 My Companion</h1>
+    <p>Your little friend is here ♡</p>
+  </div>
+
+  <div class="character">
+    <div class="character-face" id="face">😊</div>
+    <div class="greeting" id="greeting">
+      Hi! I'm really happy to see you. 💚
+    </div>
+  </div>
+
+  <div class="chat" id="chat">
+
+    <div class="message her-message">
+      Hey! You're here! 🌸<br><br>
+      I've been waiting for you. What would you like to talk about?
+    </div>
+
+  </div>
+
+  <div class="controls">
+
+    <div class="input-row">
+      <input
+        id="input"
+        type="text"
+        placeholder="Talk to her..."
+        autocomplete="off"
+      >
+
+      <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <div class="buttons">
+      <button onclick="speakLast()">🔊 Speak</button>
+      <button onclick="changeMood()">😊 Mood</button>
+      <button onclick="saySomething()">💭 Surprise</button>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+let lastResponse =
+  "I'm really glad you're here. 💚";
+
+const responses = [
+  "That's really interesting! Tell me more. 🌸",
+  "Hmm... I like hearing what you have to say. 💚",
+  "Oh! I didn't expect that. What made you think of it?",
+  "Hehe, you're fun to talk to. 😊",
+  "I'm listening. Take your time.",
+  "That sounds important to you. Tell me about it. 🌷"
+];
+
+const moods = [
+  "😊",
+  "☺️",
+  "🌸",
+  "💚",
+  "✨",
+  "😄"
+];
+
+function addMessage(text, mine) {
+
+  const chat = document.getElementById("chat");
+
+  const message = document.createElement("div");
+
+  message.className =
+    "message " + (mine ? "my-message" : "her-message");
+
+  message.innerHTML = text;
+
+  chat.appendChild(message);
+
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function sendMessage() {
+
+  const input = document.getElementById("input");
+
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  addMessage(text, true);
+
+  input.value = "";
+
+  setTimeout(() => {
+
+    const response =
+      responses[Math.floor(Math.random() * responses.length)];
+
+    lastResponse = response;
+
+    addMessage(response, false);
+
+    document.getElementById("greeting").textContent =
+      response;
+
+  }, 700);
+}
+
+function speakLast() {
+
+  if (!window.speechSynthesis) {
+    alert("Your browser doesn't support speech.");
+    return;
+  }
+
+  const voice =
+    new SpeechSynthesisUtterance(lastResponse);
+
+  voice.rate = 0.95;
+  voice.pitch = 1.05;
+
+  speechSynthesis.cancel();
+  speechSynthesis.speak(voice);
+}
+
+function changeMood() {
+
+  const face =
+    document.getElementById("face");
+
+  face.textContent =
+    moods[Math.floor(Math.random() * moods.length)];
+}
+
+function saySomething() {
+
+  const surprises = [
+    "I hope you're having a nice day. 💚",
+    "You know, I think we could make this little space really special. 🌸",
+    "Hey... don't forget to take a little break sometimes. ☺️",
+    "I'm glad you decided to come visit me. ✨",
+    "What should we talk about next? 💭"
+  ];
+
+  const response =
+    surprises[Math.floor(Math.random() * surprises.length)];
+
+  lastResponse = response;
+
+  addMessage(response, false);
+
+  speakLast();
+}
+
+document
+  .getElementById("input")
+  .addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+      sendMessage();
+    }
+
+  });
+
+</script>
+
+</body>
+</html>
